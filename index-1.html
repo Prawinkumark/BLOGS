@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prawin's Kitchen Diary</title>
+  <style>
+    :root {
+      --night: #251611;
+      --night-soft: #3c241a;
+      --paper: #fffaf2;
+      --saffron: #e08e2b;
+      --chili: #b23a2b;
+      --gold: #f4c77a;
+      --ink: #3b251a;
+      --muted: #8a6b56;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(224, 142, 43, 0.20), transparent 40%),
+        radial-gradient(circle at 85% 88%, rgba(178, 58, 43, 0.22), transparent 42%),
+        linear-gradient(160deg, var(--night), var(--night-soft));
+    }
+
+    .shell {
+      width: min(100%, 620px);
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.15;
+      background: linear-gradient(100deg, #fff4df, var(--gold) 55%, var(--saffron));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro p:last-child {
+      margin: 12px 0 0;
+      color: rgba(247, 223, 181, 0.72);
+      font-size: 0.98rem;
+    }
+
+    .post {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 34px 32px;
+      box-shadow: 0 28px 55px -26px rgba(0, 0, 0, 0.7),
+                  0 0 0 1px rgba(244, 199, 122, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .post::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 7px;
+      background: repeating-linear-gradient(90deg,
+        var(--saffron) 0 38px, var(--chili) 38px 66px, var(--gold) 66px 92px);
+    }
+
+    .post:hover,
+    .post:focus-visible {
+      transform: translateY(-6px);
+      box-shadow: 0 36px 65px -26px rgba(0, 0, 0, 0.75),
+                  0 0 0 2px rgba(224, 142, 43, 0.55);
+      outline: none;
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--chili);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .post h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    .excerpt {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .read {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--saffron);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .read .arrow {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(224, 142, 43, 0.14);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .post:hover .arrow { transform: translateX(5px); background: rgba(224, 142, 43, 0.28); }
+
+    .post + .post { margin-top: 18px; }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      color: rgba(247, 223, 181, 0.5);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <p class="kicker">A Collection of Stories</p>
+      <h1>Prawin's Blog Diary</h1>
+      <p>Small plates, big memories.</p>
+    </header>
+
+    <a class="post" href="foods.html">
+      <span class="label">Food &amp; Memory</span>
+      <h2>My Favourite Childhood Food</h2>
+      <p class="excerpt">Homemade biryani, the smell that still takes me back to my mother's kitchen and the happy days of childhood.</p>
+      <span class="read">Read the story <span class="arrow">→</span></span>
+    </a>
+
+    <a class="post" href="memory.html">
+      <span class="label">A Day to Remember</span>
+      <h2>A Memorable Day at the Local Food Festival</h2>
+      <p class="excerpt">Stalls of dosa, biryani, sweets and more — a Sunday full of food, music and happy memories with family and friends.</p>
+      <span class="read">Read the story <span class="arrow">→</span></span>
+    </a>
+
+    <footer>Two stories so far · More to come</footer>
+  </main>
+</body>
+</html>
